@@ -9,9 +9,9 @@ window.QUIZ_CONFIG = {
   /* ① 서버 주소: 구글 앱스 스크립트 웹 앱 주소(…/exec) */
   API_URL: 'https://script.google.com/macros/s/AKfycbxTg-UwXq5IA0wzwVBRTcif3M8H1xzSCMNolW7BlBN4ye9_8ByXCZ7A2FIVoLJxaI8/exec',
 
-  /* ② 회사 로고: 저장소에 logo.png 를 올리면 좌측 상단에 자동 표시됩니다.
+  /* ② 회사 로고: 저장소에 logo.jpg 또는 logo.png 를 올리면 좌측 상단에 자동 표시됩니다.
         (권장: 배경 투명 PNG, 높이 80px 이상. 파일이 없으면 기본 제목이 보입니다) */
-  LOGO: 'logo.png',
+  LOGO: 'logo.jpg',
 
   /* ③ 하단 롤링 광고 배너 (자동으로 넘어감, 마우스를 올리면 멈춤)
         img    : PC용 이미지   (권장 1080×200, 비율 5.4:1)
@@ -26,21 +26,23 @@ window.QUIZ_CONFIG = {
 };
 </script>
 <!-- 공유 미리보기(카카오톡·슬랙·페이스북 등) -->
-<meta name="description" content="내 순위는 얼마나 될까? MICE·호텔·여행 실무 용어 30문제, 정답 수와 속도로 순위가 갈립니다. 지금 바로 도전하세요!">
-<meta name="keywords" content="MICE 용어, 호텔 용어, 여행업 용어, 항공 용어, 관광 실무 용어, 용어 퀴즈, 마이스, MICELINK">
+<meta name="description" content="내 순위는 얼마나 될까? MICE·호텔·여행 실무 용어 문제풀이, 지금 바로 도전하세요!">
+<meta name="keywords" content="MICE 용어, 호텔 용어, 여행업 용어, 항공 용어, 관광 실무 용어, 용어 퀴즈, 마이스, MICELINK, 마이스링크, 마이스용어모음, 관광용어모음, 여행업계용어모음">
 <meta name="author" content="MICELINK">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="MICELINK · Tourism Industry Terminology Quiz">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="✈️ 내 순위는 얼마나 될까? | Tourism Industry Terminology Quiz">
-<meta property="og:description" content="내 순위는 얼마나 될까? MICE·호텔·여행 실무 용어 30문제, 정답 수와 속도로 순위가 갈립니다. 지금 바로 도전하세요!">
-<meta property="og:image" content="og-image.png">
+<meta property="og:description" content="내 순위는 얼마나 될까? MICE·호텔·여행 실무 용어 문제풀이, 지금 바로 도전하세요!">
+<meta property="og:url" content="https://tourism-quiz.micelink.com/">
+<meta property="og:image" content="https://tourism-quiz.micelink.com/og-image.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="내 순위는 얼마나 될까? 지금 바로 퀴즈에 도전하세요!">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="✈️ 내 순위는 얼마나 될까? | Tourism Industry Terminology Quiz">
-<meta name="twitter:description" content="내 순위는 얼마나 될까? MICE·호텔·여행 실무 용어 30문제, 정답 수와 속도로 순위가 갈립니다. 지금 바로 도전하세요!">
-<meta name="twitter:image" content="og-image.png">
+<meta name="twitter:description" content="내 순위는 얼마나 될까? MICE·호텔·여행 실무 용어 문제풀이, 지금 바로 도전하세요!">
+<meta name="twitter:image" content="https://tourism-quiz.micelink.com/og-image.png">
+<link rel="canonical" href="https://tourism-quiz.micelink.com/">
 <meta name="theme-color" content="#ef6a4c">
 <link rel="icon" type="image/png" sizes="192x192" href="favicon.png">
 <link rel="icon" href="favicon.ico" sizes="any">
@@ -839,8 +841,8 @@ function show(name){S.screen=name;['home','quiz','result','admin','study'].forEa
 /* ---------- 설정 (index.html 맨 위 QUIZ_CONFIG) ---------- */
 var CFG=window.QUIZ_CONFIG||{};
 
-/* ---------- 회사 로고: logo.png 가 있으면 표시, 없으면 기본 표기 ---------- */
-(function(){var img=$('logoImg');img.onload=function(){img.hidden=false;$('brandFallback').hidden=true;};img.onerror=function(){img.hidden=true;$('brandFallback').hidden=false;};img.src=CFG.LOGO||'logo.png';})();
+/* ---------- 회사 로고: 설정한 파일 → logo.jpg / logo.png 등 순서대로 찾아 표시, 없으면 기본 표기 ---------- */
+(function(){var img=$('logoImg'),list=[CFG.LOGO,'logo.jpg','logo.png','logo.jpeg','logo.webp','logo.svg'].filter(function(x,i,a){return x&&a.indexOf(x)===i;}),k=0;img.onload=function(){img.hidden=false;$('brandFallback').hidden=true;};img.onerror=function(){k++;if(k<list.length){img.src=list[k];}else{img.hidden=true;$('brandFallback').hidden=false;}};img.src=list[0];})();
 
 /* ---------- 하단 롤링 광고 배너 ---------- */
 var Ads=(function(){
