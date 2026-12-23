@@ -200,6 +200,9 @@ table.rank{width:100%;border-collapse:collapse;font-size:14.5px;min-width:520px}
 .ad img{display:block;width:100%;height:100%;object-fit:cover}
 .ad .ph{width:100%;height:100%;display:grid;place-items:center;text-align:center;padding:12px;background:repeating-linear-gradient(135deg,var(--soft) 0 14px,#eef2f6 14px 28px);color:var(--sub);font-size:14px;line-height:1.5}
 .ad .ph b{display:block;color:var(--ink);font-size:16px}
+.ad-badge{position:absolute;top:8px;right:8px;z-index:3;display:inline-flex;align-items:center;gap:6px;padding:3px 9px;border-radius:6px;background:rgba(20,22,28,.55);border:1px solid rgba(255,255,255,.35);color:#fff;font-size:11px;font-weight:700;letter-spacing:.04em;line-height:1.4;pointer-events:none;backdrop-filter:blur(2px)}
+.ad-badge i{width:1px;height:10px;background:rgba(255,255,255,.55)}
+@media (max-width:640px){.ad-badge{top:6px;right:6px;font-size:10px;padding:2px 7px;gap:5px}}
 .ad-dots{position:absolute;left:0;right:0;bottom:8px;display:flex;justify-content:center;gap:6px;pointer-events:none}
 .ad-dots button{pointer-events:auto;width:8px;height:8px;border-radius:999px;border:0;padding:0;background:rgba(255,255,255,.7);box-shadow:0 0 0 1px rgba(0,0,0,.15);transition:width .2s}
 .ad-dots button.on{width:22px;background:#fff}
@@ -510,6 +513,7 @@ table.rank{width:100%;border-collapse:collapse;font-size:14.5px;min-width:520px}
 <section class="wrap ads-wrap" id="ads" aria-label="광고" aria-roledescription="carousel">
   <div class="ads">
     <div class="ad-stage" id="adStage"></div>
+    <span class="ad-badge" aria-label="광고">AD <i aria-hidden="true"></i> 광고</span>
     <button class="ad-nav prev" id="adPrev" type="button" aria-label="이전 배너">‹</button>
     <button class="ad-nav next" id="adNext" type="button" aria-label="다음 배너">›</button>
     <div class="ad-dots" id="adDots"></div>
