@@ -193,8 +193,16 @@ table.rank{width:100%;border-collapse:collapse;font-size:14.5px;min-width:520px}
 .why-mail a{color:var(--sky);text-decoration:none;user-select:text;-webkit-user-select:text}
 .why-mail a:hover{text-decoration:underline}
 /* 1번 문제 전 안내 */
-.brief{position:fixed;inset:0;z-index:40;background:rgba(14,26,42,.55);display:grid;place-items:center;padding:16px}
-.brief-box{width:min(440px,100%);background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 24px 60px rgba(8,24,40,.35)}
+.brief-t{margin:0;font-size:17px;font-weight:700;color:var(--ink)}
+.brief-mail{padding-top:12px;border-top:1px solid var(--line)}
+.brief{position:fixed;inset:0;z-index:40;background:rgba(14,26,42,.55);display:flex;align-items:center;justify-content:center;padding:16px;overscroll-behavior:contain;touch-action:none}
+.brief-box{width:min(540px,100%);max-height:100%;display:flex;flex-direction:column;background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 24px 60px rgba(8,24,40,.35);touch-action:auto}
+.brief-head,.wm-head,.brief-foot{flex:none}
+.brief-body,.wm-body{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y}
+.brief-body.more,.wm-body.more{-webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(to bottom,#000 calc(100% - 36px),transparent)}
+.brief-foot{padding:12px 20px 18px;border-top:1px solid var(--line);background:#fff;display:grid;gap:10px}
+.brief-note{margin:0;font-size:12.5px;line-height:1.5;color:var(--sub);text-align:center;word-break:keep-all}
+html.modal-lock,html.modal-lock body{overflow:hidden}
 .brief-head{background:var(--coral);color:#fff;padding:14px 20px;font-weight:700;display:flex;justify-content:space-between;align-items:center}
 .brief-head small{font-weight:500;opacity:.9}
 .brief-body{padding:20px;display:grid;gap:12px}
@@ -202,7 +210,7 @@ table.rank{width:100%;border-collapse:collapse;font-size:14.5px;min-width:520px}
 .brief-body p b{color:var(--ink)}
 .brief-mail{font-size:14px;font-weight:700;color:var(--ink)}
 .brief-mail a{color:var(--sky);text-decoration:none}
-.brief-acts{display:grid;grid-template-columns:auto 1fr;gap:10px;margin-top:6px}
+.brief-acts{display:grid;grid-template-columns:auto 1fr;gap:10px}
 
 /* rolling ad banners */
 .ads-wrap{padding-block:28px 8px}
@@ -511,9 +519,14 @@ table.rank{width:100%;border-collapse:collapse;font-size:14.5px;min-width:520px}
   <div class="brief-box">
     <div class="brief-head"><span id="briefT">탑승 전 안내</span><small>Before take-off</small></div>
     <div class="brief-body">
-      <p><span class="ln">바로잡을 내용이 보이면 언제든 알려주세요.</span></p>
+      <p class="brief-t">이 퀴즈를 만든 이유</p>
+      <p><span class="ln">눈앞에서 오가는 낯선 용어, <br class="m">생소한 약어…</span><span class="ln">업계에 처음 들어서면 누구나 한 번쯤</span><span class="ln">그 막막함 앞에 서게 됩니다.</span></p>
+      <p><span class="ln">그 벽을 조금 더 빨리 넘어</span><span class="ln">일과 업계에 단단히 자리 잡도록</span><span class="ln">돕고 싶은 마음에서 시작했습니다.</span></p>
+      <p><span class="ln">수록된 용어와 풀이는 <br class="m">현장에서 주로 쓰이는 표현을 담고 있어,</span><span class="ln">실제 사전적·학문적 의미와는 <br class="m">다소 다를 수 있습니다.</span></p>
+      <p><span class="ln">바로잡을 내용이나 <br class="m">함께 나누고 싶은 용어가 있다면</span><span class="ln">언제든 알려 주세요. <br class="m">함께 채워 가겠습니다.</span></p>
       <p class="brief-mail">✉️ 마이스링크 | <a href="mailto:hoonz@micelink.com">hoonz@micelink.com</a></p>
-      <p style="font-size:13px;color:var(--sub)"><span class="ln">‘출발하기’를 누르면</span><span class="ln">1번 문제와 함께 <br class="m">시간 측정이 시작됩니다.</span></p>
+    </div>
+    <div class="brief-foot">
       <div class="brief-acts"><button class="btn btn-ghost" type="button" id="briefNo">취소</button><button class="btn btn-main" type="button" id="briefGo">확인했어요, 출발하기 ✈️</button></div>
     </div>
   </div>
@@ -522,7 +535,7 @@ table.rank{width:100%;border-collapse:collapse;font-size:14.5px;min-width:520px}
 <div class="brief" id="whyModal" hidden role="dialog" aria-modal="true" aria-labelledby="whyMT">
   <div class="brief-box" style="width:min(540px,100%)">
     <div class="wm-head"><span class="wm-ico" aria-hidden="true">✈️</span><h2 id="whyMT">이 퀴즈를 만든 이유</h2><button type="button" class="wm-x" id="whyClose" aria-label="닫기">×</button></div>
-    <div class="wm-body"><p><span class="ln">회의 중 오가는 낯선 용어, <br class="m">생소한 약어…</span><span class="ln">업계에 처음 들어서면 누구나 한 번쯤</span><span class="ln">그 막막함 앞에 서게 됩니다.</span></p>
+    <div class="wm-body"><p><span class="ln">눈앞에서 오가는 낯선 용어, <br class="m">생소한 약어…</span><span class="ln">업계에 처음 들어서면 누구나 한 번쯤</span><span class="ln">그 막막함 앞에 서게 됩니다.</span></p>
 <p><span class="ln">그 벽을 조금 더 빨리 넘어</span><span class="ln">일과 업계에 단단히 자리 잡도록</span><span class="ln">돕고 싶은 마음에서 시작했습니다.</span></p>
 <p><span class="ln">수록된 용어와 풀이는 <br class="m">현장에서 주로 쓰이는 표현을 담고 있어,</span><span class="ln">실제 사전적·학문적 의미와는 <br class="m">다소 다를 수 있습니다.</span></p>
 <p><span class="ln">바로잡을 내용이나 <br class="m">함께 나누고 싶은 용어가 있다면</span><span class="ln">언제든 알려 주세요. <br class="m">함께 채워 가겠습니다.</span></p>
@@ -991,7 +1004,7 @@ $('startForm').addEventListener('submit',function(e){
   if(!p.team.trim()) {$('formErr').textContent='회사명을 입력해 주세요.';$('fTeam').focus();return;}
   if(!p.nick.trim()) {$('formErr').textContent='닉네임을 입력해 주세요.';$('fNick').focus();return;}
   if(p.phone4&&p.phone4.length!==4){$('formErr').textContent='전화번호 끝 4자리는 숫자 4개로 입력하거나 비워 두세요.';return;}
-  S._pending=p;$('brief').hidden=false;setTimeout(function(){$('briefGo').focus();},30);
+  S._pending=p;$('brief').hidden=false;$('brief').querySelector('.brief-body').scrollTop=0;setTimeout(function(){try{$('briefGo').focus({preventScroll:true});}catch(e){}},30);
 });
 function beginQuiz(p){
   busy=true;$('startBtn').disabled=true;$('startBtn').textContent='탑승 수속 중…';
@@ -1260,6 +1273,23 @@ if(location.hash==='#study')show('study');
 
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('whyModal').hidden)$('whyModal').hidden=true;});
 document.addEventListener('click',function(e){if(e.target.closest('[data-why]')){$('whyModal').hidden=false;setTimeout(function(){$('whyClose').focus();},30);}else if(e.target.id==='whyClose'||e.target.id==='whyModal'){$('whyModal').hidden=true;}});
+/* ---------- 창이 떠 있을 때 뒤 화면 고정 ---------- */
+(function(){
+  var modals=[$('brief'),$('whyModal')],y=0,locked=false;
+  function sync(){
+    var open=modals.some(function(m){return m&&!m.hidden;});
+    if(open&&!locked){locked=true;y=window.scrollY||0;document.documentElement.classList.add('modal-lock');var b=document.body.style;b.position='fixed';b.top=(-y)+'px';b.left='0';b.right='0';b.width='100%';}
+    else if(!open&&locked){locked=false;document.documentElement.classList.remove('modal-lock');var b=document.body.style;b.position=b.top=b.left=b.right=b.width='';window.scrollTo(0,y);}
+  }
+  function fade(el){if(!el)return;el.classList.toggle('more',el.scrollHeight-el.scrollTop-el.clientHeight>4);}
+  var areas=[document.querySelector('#brief .brief-body'),document.querySelector('#whyModal .wm-body')];
+  areas.forEach(function(el){if(el)el.addEventListener('scroll',function(){fade(el);},{passive:true});});
+  window.addEventListener('resize',function(){areas.forEach(fade);});
+  var _sync=sync;sync=function(){_sync();setTimeout(function(){areas.forEach(fade);},0);};
+  var mo=new MutationObserver(function(){sync();});modals.forEach(function(m){if(m)mo.observe(m,{attributes:true,attributeFilter:['hidden']});});
+  modals.forEach(function(m){if(m)m.addEventListener('touchmove',function(e){if(!e.target.closest('.brief-body,.wm-body'))e.preventDefault();},{passive:false});});
+})();
+
 /* ---------- boot ---------- */
 function refreshChip(){API.bankCount().then(function(b){$('bankChip').textContent=b.count?'문제은행 '+b.count+'개 용어'+(b.sample?' (샘플)':''):'문제은행 준비 중';}).catch(function(){$('bankChip').textContent='문제은행 확인 불가';});}
 Ads.run(true);
